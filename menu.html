@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>YALLFOOD - Menu & commande</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* GLOBAL */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaf6;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(90deg, #007a3d, #c8102e);
+            color: white;
+            padding: 12px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            display: block;
+        }
+
+        .cart-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            color: #c8102e;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .cart-icon {
+            font-size: 1.1rem;
+        }
+
+        .cart-count {
+            background: #c8102e;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        /* MAIN LAYOUT */
+        main {
+            max-width: 1150px;
+            margin: 20px auto 40px;
+            padding: 0 10px;
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 18px;
+        }
+
+        section {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 18px 16px 22px;
+        }
+
+        h2 {
+            margin-bottom: 12px;
+            color: #c8102e;
+        }
+
+        .category-title {
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: #007a3d;
+        }
+
+        /* MENU ITEMS */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+        }
+
+        .menu-item {
+            border-radius: 10px;
+            border: 1px solid #eee;
+            background: #fffdfb;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+        }
+
+        .menu-item-body {
+            padding: 8px 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .menu-item h3 {
+            font-size: 1rem;
+        }
+
+        .menu-item p {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 4px;
+        }
+
+        .menu-item-price {
+            font-weight: bold;
+            color: #c8102e;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: #c8102e;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #ddd;
+            color: #333;
+        }
+
+        /* PANIER & PAIEMENT */
+        .cart-section h3 {
+            margin-bottom: 8px;
+        }
+
+        .cart-empty {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+        }
+
+        th, td {
+            padding: 6px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 0.85rem;
+        }
+
+        .cart-total {
+            text-align: right;
+            margin-top: 6px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .cart-actions {
+            margin-top: 8px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .divider {
+            margin: 14px 0;
+            border-top: 1px dashed #ddd;
+        }
+
+        form {
+            display: grid;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            padding: 6px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 50px;
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .info-note {
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        @media (max-width: 900px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="logo">
+            YALLFOOD
+            <span>Menu & commande – CMC Nador</span>
+        </div>
+        <button class="cart-button" onclick="scrollToCart()">
+            <span class="cart-icon">🛒</span>
+            <span>Voir le panier / Paiement</span>
+            <span class="cart-count" id="cart-count">0</span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <!-- COLONNE GAUCHE : MENU -->
+    <section id="menu-section">
+        <h2>Menu YALLFOOD</h2>
+        <p style="font-size:0.9rem; margin-bottom:10px;">
+            Choisissez vos sandwichs, tacos, pizzas et boissons. Les prix sont en <strong>dirham marocain (DH)</strong>.
+        </p>
+
+        <!-- Sandwichs -->
+        <div class="category-title">Sandwichs (10–20 DH)</div>
+        <div class="menu-grid" id="sandwiches-container"></div>
+
+        <!-- Tacos -->
+        <div class="category-title">Tacos (20–30 DH)</div>
+        <div class="menu-grid" id="tacos-container"></div>
+
+        <!-- Pizzas -->
+        <div class="category-title">Pizzas (20–30 DH)</div>
+        <div class="menu-grid" id="pizzas-container"></div>
+
+        <!-- Boissons -->
+        <div class="category-title">Boissons (5 DH)</div>
+        <div class="menu-grid" id="boissons-container"></div>
+    </section>
+
+    <!-- COLONNE DROITE : PANIER + PAIEMENT -->
+    <section id="cart-section" class="cart-section">
+        <h3>Panier</h3>
+        <div id="cart-empty" class="cart-empty">Votre panier est vide.</div>
+
+        <div id="cart-content" style="display:none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Article</th>
+                        <th>Prix (DH)</th>
+                        <th>Qté</th>
+                        <th>Sous-total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items"></tbody>
+            </table>
+
+            <div class="cart-total" id="cart-total">Total : 0.00 DH</div>
+
+            <div class="cart-actions">
+                <button class="btn btn-secondary" onclick="clearCart()">Vider le panier</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <h3>Paiement</h3>
+            <p style="font-size:0.85rem; margin-bottom:6px;">
+                Remplissez ces informations pour confirmer votre commande.
+            </p>
+
+            <form id="payment-form">
+                <div>
+                    <label for="name">Nom complet :</label>
+                    <input type="text" id="name" required placeholder="Entrez votre nom">
+                </div>
+
+                <div>
+                    <label for="email">Adresse e-mail :</label>
+                    <input type="email" id="email" required placeholder="exemple@mail.com">
+                </div>
+
+                <div>
+                    <label for="address">Adresse (CMC Nador, salle, etc.) :</label>
+                    <textarea id="address" required placeholder="Ex : CMC Nador, Salle B12"></textarea>
+                </div>
+
+                <div>
+                    <label>Mode de paiement :</label>
+                    <div class="payment-methods">
+                        <label><input type="radio" name="payment" value="livraison" required> Paiement à la livraison</label>
+                        <label><input type="radio" name="payment" value="carte"> Carte bancaire</label>
+                        <label><input type="radio" name="payment" value="paypal"> PayPal</label>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" class="btn btn-primary">Confirmer la commande</button>
+                </div>
+
+                <div class="info-note">
+                    * Site de démonstration. Aucun paiement réel n’est effectué.
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<script>
+    // ======= DONNÉES DU MENU =======
+    const menuData = {
+        sandwiches: [
+            {
+                id: 1,
+                name: "Sandwich thon",
+                description: "Thon, salade, tomate, maïs, sauce.",
+                price: 15,
+                image: "https://images.pexels.com/photos/1600711/pexels-photo-1600711.jpeg"
+            },
+            {
+                id: 2,
+                name: "Sandwich dinde",
+                description: "Blanc de dinde, fromage, salade, sauce.",
+                price: 18,
+                image: "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg"
+            },
+            {
+                id: 3,
+                name: "Sandwich mixte",
+                description: "Thon + dinde, légumes et sauce spéciale.",
+                price: 20,
+                image: "https://images.pexels.com/photos/1600710/pexels-photo-1600710.jpeg"
+            }
+        ],
+        tacos: [
+            {
+                id: 4,
+                name: "Tacos poulet",
+                description: "Poulet, frites, fromage, sauce.",
+                price: 22,
+                image: "https://images.pexels.com/photos/4958651/pexels-photo-4958651.jpeg"
+            },
+            {
+                id: 5,
+                name: "Tacos mixte",
+                description: "Viande hachée + poulet, frites, fromage.",
+                price: 28,
+                image: "https://images.pexels.com/photos/8448339/pexels-photo-8448339.jpeg"
+            }
+        ],
+        pizzas: [
+            {
+                id: 6,
+                name: "Pizza margherita",
+                description: "Tomate, mozzarella, basilic.",
+                price: 20,
+                image: "https://images.pexels.com/photos/4109084/pexels-photo-4109084.jpeg"
+            },
+            {
+                id: 7,
+                name: "Pizza 4 fromages",
+                description: "Mélange de fromages fondus.",
+                price: 28,
+                image: "https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg"
+            }
+        ],
+        boissons: [
+            {
+                id: 8,
+                name: "Boisson gazeuse",
+                description: "Canette 33 cl.",
+                price: 5,
+                image: "https://images.pexels.com/photos/5531520/pexels-photo-5531520.jpeg"
+            },
+            {
+                id: 9,
+                name: "Eau minérale",
+                description: "Bouteille 50 cl.",
+                price: 5,
+                image: "https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg"
+            }
+        ]
+    };
+
+    let cart = [];
+
+    const sandwichesContainer = document.getElementById("sandwiches-container");
+    const tacosContainer = document.getElementById("tacos-container");
+    const pizzasContainer = document.getElementById("pizzas-container");
+    const boissonsContainer = document.getElementById("boissons-container");
+
+    const cartCount = document.getElementById("cart-count");
+    const cartEmpty = document.getElementById("cart-empty");
+    const cartContent = document.getElementById("cart-content");
+    const cartItemsTbody = document.getElementById("cart-items");
+    const cartTotalElement = document.getElementById("cart-total");
+    const paymentForm = document.getElementById("payment-form");
+
+    // ====== AFFICHAGE DU MENU ======
+    function createMenuCard(item) {
+        const card = document.createElement("div");
+        card.className = "menu-item";
+
+        card.innerHTML = `
+            <img src="${item.image}" alt="${item.name}">
+            <div class="menu-item-body">
+                <h3>${item.name}</h3>
+                <p>${item.description}</p>
+                <div class="price-row">
+                    <span class="menu-item-price">${item.price.toFixed(2)} DH</span>
+                    <button class="btn btn-primary" onclick="addToCart(${item.id})">Ajouter</button>
+                </div>
+            </div>
+        `;
+        return card;
+    }
+
+    function renderMenu() {
+        menuData.sandwiches.forEach(item => {
+            sandwichesContainer.appendChild(createMenuCard(item));
+        });
+        menuData.tacos.forEach(item => {
+            tacosContainer.appendChild(createMenuCard(item));
+        });
+        menuData.pizzas.forEach(item => {
+            pizzasContainer.appendChild(createMenuCard(item));
+        });
+        menuData.boissons.forEach(item => {
+            boissonsContainer.appendChild(createMenuCard(item));
+        });
+    }
+
+    // ====== GESTION DU PANIER ======
+    function findItemById(id) {
+        return (
+            menuData.sandwiches.find(i => i.id === id) ||
+            menuData.tacos.find(i => i.id === id) ||
+            menuData.pizzas.find(i => i.id === id) ||
+            menuData.boissons.find(i => i.id === id)
+        );
+    }
+
+    function addToCart(id) {
+        const item = findItemById(id);
+        if (!item) return;
+
+        const existing = cart.find(p => p.id === id);
+        if (existing) {
+            existing.quantity += 1;
+        } else {
+            cart.push({ ...item, quantity: 1 });
+        }
+        updateCartDisplay();
+        alert(item.name + " a été ajouté au panier.");
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(item => item.id !== id);
+        updateCartDisplay();
+    }
+
+    function clearCart() {
+        cart = [];
+        updateCartDisplay();
+    }
+
+    function updateCartDisplay() {
+        cartItemsTbody.innerHTML = "";
+
+        if (cart.length === 0) {
+            cartEmpty.style.display = "block";
+            cartContent.style.display = "none";
+            cartTotalElement.textContent = "Total : 0.00 DH";
+            cartCount.textContent = "0";
+            return;
+        }
+
+        cartEmpty.style.display = "none";
+        cartContent.style.display = "block";
+
+        let total = 0;
+        let itemCount = 0;
+
+        cart.forEach(item => {
+            const tr = document.createElement("tr");
+            const subtotal = item.price * item.quantity;
+            total += subtotal;
+            itemCount += item.quantity;
+
+            tr.innerHTML = `
+                <td>${item.name}</td>
+                <td>${item.price.toFixed(2)}</td>
+                <td>${item.quantity}</td>
+                <td>${subtotal.toFixed(2)} DH</td>
+                <td><button class="btn btn-danger" onclick="removeFromCart(${item.id})">X</button></td>
+            `;
+            cartItemsTbody.appendChild(tr);
+        });
+
+        cartTotalElement.textContent = "Total : " + total.toFixed(2) + " DH";
+        cartCount.textContent = itemCount;
+    }
+
+    // ====== PAIEMENT ======
+    paymentForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        if (cart.length === 0) {
+            alert("Votre panier est vide. Ajoutez des articles avant de confirmer.");
+            return;
+        }
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const address = document.getElementById("address").value.trim();
+        const paymentMethod = document.querySelector("input[name='payment']:checked");
+
+        if (!name || !email || !address || !paymentMethod) {
+            alert("Veuillez remplir tous les champs et choisir un mode de paiement.");
+            return;
+        }
+
+        alert(
+            "Merci " + name + " ! Votre commande YALLFOOD a été enregistrée.\n\n" +
+            "Lieu : " + address + "\n" +
+            "Mode de paiement : " + paymentMethod.value + "\n\n" +
+            "Un message de confirmation sera envoyé à : " + email + "\n\n" +
+            "(Simulation – aucun paiement réel n’est effectué)"
+        );
+
+        paymentForm.reset();
+        clearCart();
+        scrollToTop();
+    });
+
+    function scrollToCart() {
+        document.getElementById("cart-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // INIT
+    renderMenu();
+    updateCartDisplay();
+</script>
+
+</body>
+</html>

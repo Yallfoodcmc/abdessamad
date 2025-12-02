@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>YALLFOOD - Commande de repas à Nador</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* GLOBAL */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffffff, #ffe8e8);
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(90deg, #007a3d, #c8102e);
+            color: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            display: block;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            padding: 5px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.15);
+            font-size: 0.95rem;
+        }
+
+        nav li:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* MAIN */
+        main {
+            max-width: 1100px;
+            margin: 20px auto 40px;
+            padding: 0 10px;
+        }
+
+        section {
+            margin-bottom: 40px;
+            padding: 25px 20px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1, h2 {
+            color: #c8102e;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        /* petites décorations de fond */
+        .bg-deco {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            opacity: 0.13;
+            z-index: -1;
+        }
+
+        .bg-deco.red {
+            background: #c8102e;
+            top: -40px;
+            right: -40px;
+        }
+
+        .bg-deco.green {
+            background: #007a3d;
+            bottom: -40px;
+            left: -40px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .hero-text p {
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #007a3d;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-img-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .hero-img-grid img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .chip {
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #ffd1d1;
+            background: #fff8f8;
+            font-size: 0.8rem;
+        }
+
+        .btn-main {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #c8102e;
+            color: white;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            margin-top: 15px;
+        }
+
+        .btn-main:hover {
+            opacity: 0.9;
+        }
+
+        /* À propos */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 20px;
+        }
+
+        .about-grid ul {
+            margin-left: 18px;
+            line-height: 1.7;
+        }
+
+        .highlight {
+            color: #007a3d;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: #ddd;
+            padding: 15px 20px;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .footer-inner span {
+            color: #ffe08a;
+        }
+
+        @media (max-width: 768px) {
+            .hero, .about-grid {
+                grid-template-columns: 1fr;
+            }
+            header {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="logo">
+            YALLFOOD
+            <span>Sandwichs, tacos, pizzas & boissons – Nador</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#presentation">Présentation</a></li>
+                <li><a href="#projet">Projet</a></li>
+                <li><a href="menu.html">Voir le menu</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- SECTION 1 : HERO / PRÉSENTATION -->
+    <section id="presentation">
+        <div class="bg-deco red"></div>
+        <div class="bg-deco green"></div>
+
+        <div class="hero">
+            <div class="hero-text">
+                <div class="badge">Nouveau à CMC Nador</div>
+                <h1>YALLFOOD – Commande rapide à Nador</h1>
+                <p class="tagline">Les meilleurs sandwichs, tacos et pizzas pour les étudiants du CMC Nador. 🍕🥪</p>
+                <p>
+                    <strong>YALLFOOD</strong> est un projet de commande de repas en ligne pensé spécialement
+                    pour les étudiants et jeunes à <span class="highlight">Nador</span>, en particulier au
+                    <span class="highlight">CMC Nador</span>.
+                </p>
+                <p>
+                    L’utilisateur peut consulter le menu, choisir son sandwich, tacos, pizza ou boisson,
+                    ajouter au panier et confirmer sa commande en quelques clics.
+                </p>
+
+                <div class="chips">
+                    <div class="chip">Sandwichs 10–20 DH</div>
+                    <div class="chip">Tacos 20–30 DH</div>
+                    <div class="chip">Pizzas 20–30 DH</div>
+                    <div class="chip">Boissons 5 DH</div>
+                </div>
+
+                <a href="menu.html">
+                    <button class="btn-main">Voir le menu & commander</button>
+                </a>
+            </div>
+
+            <div class="hero-img-grid">
+                <img src="https://images.pexels.com/photos/1600711/pexels-photo-1600711.jpeg" alt="Sandwich">
+                <img src="https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg" alt="Pizza">
+                <img src="https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg" alt="Tacos">
+                <img src="https://images.pexels.com/photos/5531520/pexels-photo-5531520.jpeg" alt="Boisson">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2 : DÉTAIL DU PROJET -->
+    <section id="projet">
+        <div class="bg-deco red" style="top:-50px; left:-50px;"></div>
+        <div class="bg-deco green" style="bottom:-50px; right:-50px;"></div>
+
+        <h2>Présentation du projet YALLFOOD</h2>
+        <br>
+        <div class="about-grid">
+            <div>
+                <p>
+                    Le projet <strong>YALLFOOD</strong> a été conçu comme une solution simple et rapide
+                    pour commander de la nourriture au <span class="highlight">CMC Nador</span>.
+                </p>
+                <p>
+                    Le site est organisé en deux parties principales :
+                </p>
+                <ul>
+                    <li><strong>Page de présentation :</strong> description du projet et contexte (Nador, CMC).</li>
+                    <li><strong>Page Menu :</strong> affichage du menu, panier intégré et paiement simulé.</li>
+                </ul>
+                <p>
+                    L’utilisateur choisit ses plats (sandwichs, tacos, pizzas, boissons), les ajoute au panier,
+                    puis clique sur la <strong>icône du panier</strong> pour confirmer la commande et passer
+                    au formulaire de paiement.
+                </p>
+            </div>
+            <div>
+                <p><strong>Caractéristiques techniques :</strong></p>
+                <ul>
+                    <li>HTML, CSS et JavaScript simples.</li>
+                    <li>Design inspiré des sites modernes de fast-food.</li>
+                    <li>Couleurs : blanc, rouge et vert.</li>
+                    <li>Prix affichés en <strong>dirham marocain (DH)</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        Projet réalisé par <span>Abdessamad Yala</span>,  
+        en collaboration avec <span>Ayoub Elkirami</span> et <span>Youssef Darqiq</span>.
+    </div>
+</footer>
+
+</body>
+</html>
